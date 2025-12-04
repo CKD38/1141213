@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新北市114學年度中小學武術錦標賽 - 昌平國小賽程查詢</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --highlight-bg: #eaf2f8;
+            --text-color: #333;
+            --card-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Dropdown Style */
+        .control-panel {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: var(--highlight-bg);
+            border-radius: 8px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        select {
+            padding: 8px 12px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 200px;
+        }
+
+        /* Schedule List Style */
+        .schedule-section, .match-detail-section {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .schedule-section.active, .match-detail-section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 10px;
+            margin-bottom: 15px;
+        }
+
+        .schedule-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .schedule-item {
+            background: white;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+        }
+
+        .schedule-item:hover {
+            border-color: var(--accent-color);
+            background-color: #f0f8ff;
+            transform: translateX(5px);
+        }
+
+        .schedule-item-content {
+            flex-grow: 1;
+        }
+
+        .schedule-arrow {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Match Detail Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            width: 30%; /* 固定賽序欄位寬度 */
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        /* Highlight the selected player in the match list */
+        .highlight-player {
+            background-color: #fff3cd !important;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .info-box {
+            margin-top: 30px;
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            border: 1px solid #ffe082;
+        }
+        
+        .match-info-header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: 0;
+        }
+        
+        .match-detail-box {
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>新北市114學年度中小學武術錦標賽<br>昌平國小賽程查詢</h1>
+    <div class="subtitle">比賽日期：114年12月13日 (星期六)</div>
+
+    <div class="control-panel">
+        <label for="studentSelect">請選擇選手姓名：</label>
+        <select id="studentSelect">
+            <option value="">-- 請選擇 --</option>
+            </select>
+    </div>
+
+    <div id="studentSchedule" class="schedule-section">
+        <h2 id="scheduleTitle">個人賽程表</h2>
+        <ul class="schedule-list" id="scheduleList">
+            </ul>
+        <p style="font-size: 0.8rem; color: #888; text-align: right;">* 點擊上方賽程可查看同場次詳細資訊</p>
+    </div>
+
+    <div id="matchDetails" class="match-detail-section">
+        <h2>同場次參賽資訊</h2>
+        <div class="match-detail-box">
+            <div class="match-info-header" id="detailHeader"></div>
+            <div style="padding: 10px;">
+                <table id="detailTable">
+                    <thead>
+                        <tr>
+                            <th>賽序</th>
+                            <th>姓名</th>
+                            </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <strong>重要時間提醒：</strong>
+        <ul>
+            <li><strong>上午賽程：</strong>08:10-08:40 報到 | 08:50 開始檢錄 | 12:30 頒獎</li>
+            <li><strong>下午賽程：</strong>13:20 開始檢錄 | 17:00 頒獎</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    // 原始賽程數據
+    const matchesData = [
+        {
+            id: 1, time: "上午", matchNum: 1, category: "中男長拳", note: "6/11",
+            participants: [
+                { name: "胡睿宸", seq: 5 },
+                { name: "楊侑倫", seq: 9 },
+                { name: "李紹維", seq: 11 }
+            ]
+        },
+        {
+            id: 2, time: "上午", matchNum: 2, category: "中女長拳", note: "6/11",
+            participants: [
+                { name: "楊侑倢", seq: 1 },
+                { name: "吳錦雅", seq: 4 },
+                { name: "柯羽晨", seq: 5 }
+            ]
+        },
+        {
+            id: 3, time: "上午", matchNum: 3, category: "高男長拳", note: "6/11",
+            participants: [
+                { name: "蔡恩齊", seq: 9 }
+            ]
+        },
+        {
+            id: 4, time: "上午", matchNum: 4, category: "高女長拳", note: "5/7",
+            participants: [
+                { name: "鄭晴勻", seq: 5 },
+                { name: "蘇姷甄", seq: 6 }
+            ]
+        },
+        {
+            id: 5, time: "上午", matchNum: 5, category: "中男南拳", note: "6/8",
+            participants: [
+                { name: "鍾政穎", seq: 1 },
+                { name: "陳榆文", seq: 5 },
+                { name: "洪晨緯", seq: 6 },
+                { name: "黃御呈", seq: 8 }
+            ]
+        },
+        {
+            id: 7, time: "上午", matchNum: 7, category: "高男南拳", note: "6/9",
+            participants: [
+                { name: "陳柏宇", seq: 1 },
+                { name: "林君澤", seq: 5 }
+            ]
+        },
+        {
+            id: 8, time: "上午", matchNum: 8, category: "高女南拳", note: "3/5",
+            participants: [
+                { name: "嚴婕芸", seq: 3 }
+            ]
+        },
+        {
+            id: 11, time: "下午", matchNum: 11, category: "中男刀術", note: "4/6",
+            participants: [
+                { name: "李紹維", seq: 5 }
+            ]
+        },
+        {
+            id: 12, time: "下午", matchNum: 12, category: "高男刀術", note: "6/13",
+            participants: [
+                { name: "陳柏宇", seq: 4 },
+                { name: "蔡恩齊", seq: 12 }
+            ]
+        },
+        {
+            id: 13, time: "下午", matchNum: 13, category: "中女劍術", note: "4/6",
+            participants: [
+                { name: "楊侑倢", seq: 2 }
+            ]
+        },
+        {
+            id: 14, time: "下午", matchNum: 14, category: "高女劍術", note: "6/8",
+            participants: [
+                { name: "嚴婕芸", seq: 1 },
+                { name: "鄭晴勻", seq: 2 },
+                { name: "蘇姷甄", seq: 3 }
+            ]
+        },
+        {
+            id: 15, time: "下午", matchNum: 15, category: "中男南棍", note: "6/8",
+            participants: [
+                { name: "陳榆文", seq: 3 },
+                { name: "黃御呈", seq: 6 },
+                { name: "洪晨緯", seq: 7 }
+            ]
+        },
+        {
+            id: 16, time: "下午", matchNum: 16, category: "高男南棍", note: "6/9",
+            participants: [
+                { name: "陳柏宇", seq: 4 }
+            ]
+        },
+        {
+            id: 17, time: "下午", matchNum: 17, category: "高女南刀", note: "3/5",
+            participants: [
+                { name: "嚴婕芸", seq: 2 }
+            ]
+        },
+        {
+            id: 18, time: "下午", matchNum: 18, category: "中男棍術", note: "6/10",
+            participants: [
+                { name: "李紹維", seq: 4 },
+                { name: "楊侑倫", seq: 9 }
+            ]
+        },
+        {
+            id: 19, time: "下午", matchNum: 19, category: "高男棍術", note: "6/9",
+            participants: [
+                { name: "蔡恩齊", seq: 3 }
+            ]
+        },
+        {
+            id: 20, time: "下午", matchNum: 20, category: "中女槍術", note: "3/5",
+            participants: [
+                { name: "楊侑倢", seq: 1 }
+            ]
+        },
+        {
+            id: 21, time: "下午", matchNum: 21, category: "高女槍術", note: "5/7",
+            participants: [
+                { name: "鄭晴勻", seq: 5 },
+                { name: "蘇姷甄", seq: 6 }
+            ]
+        }
+    ];
+
+    // 自定義排序
+    const orderedNames = [
+        "胡睿宸", "楊侑倫", "李紹維", "蔡恩齊", "鍾政穎", "陳榆文", "洪晨緯", "黃御呈", "陳柏宇", "林君澤",
+        "楊侑倢", "吳錦雅", "柯羽晨", "鄭晴勻", "蘇姷甄", "嚴婕芸"
+    ];
+
+    const selectEl = document.getElementById('studentSelect');
+    const scheduleSection = document.getElementById('studentSchedule');
+    const scheduleList = document.getElementById('scheduleList');
+    const scheduleTitle = document.getElementById('scheduleTitle');
+    const detailSection = document.getElementById('matchDetails');
+    const detailHeader = document.getElementById('detailHeader');
+    const detailTableBody = document.querySelector('#detailTable tbody');
+
+    // 1. 初始化下拉選單
+    orderedNames.forEach(name => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        selectEl.appendChild(option);
+    });
+
+    // 2. 監聽選單變更
+    selectEl.addEventListener('change', function() {
+        const selectedStudent = this.value;
+        
+        // 隱藏詳情區
+        detailSection.classList.remove('active');
+        
+        if (!selectedStudent) {
+            scheduleSection.classList.remove('active');
+            return;
+        }
+
+        renderSchedule(selectedStudent);
+    });
+
+    function renderSchedule(studentName) {
+        scheduleList.innerHTML = '';
+        scheduleTitle.textContent = `${studentName} 的比賽賽程`;
+        
+        // 找出該選手的所有比賽
+        const studentMatches = matchesData.filter(match => 
+            match.participants.some(p => p.name === studentName)
+        );
+
+        studentMatches.forEach(match => {
+            // 找出該選手在該場次的賽序
+            const mySeq = match.participants.find(p => p.name === studentName).seq;
+            
+            const li = document.createElement('li');
+            li.className = 'schedule-item';
+            li.innerHTML = `
+                <div class="schedule-item-content">
+                    <strong>${match.time}第${match.matchNum}場：${match.category}</strong><br>
+                    賽序 ${mySeq} <span style="color: #666; font-size: 0.9em;">(${match.note})</span>
+                </div>
+                <div class="schedule-arrow">查看詳情 &gt;</div>
+            `;
+            
+            // 點擊事件：顯示該場次詳情
+            li.addEventListener('click', () => {
+                showMatchDetails(match, studentName);
+                // 滾動到詳情區
+                setTimeout(() => {
+                    detailSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            });
+
+            scheduleList.appendChild(li);
+        });
+
+        scheduleSection.classList.add('active');
+    }
+
+    function showMatchDetails(match, highlightName) {
+        detailHeader.textContent = `${match.time}第${match.matchNum}場：${match.category} (錄取：${match.note})`;
+        detailTableBody.innerHTML = '';
+
+        // 根據賽序排序顯示
+        const sortedParticipants = [...match.participants].sort((a, b) => a.seq - b.seq);
+
+        sortedParticipants.forEach(p => {
+            const tr = document.createElement('tr');
+            if (p.name === highlightName) {
+                tr.classList.add('highlight-player');
+            }
+            // 僅顯示 賽序 和 姓名，移除備註欄
+            tr.innerHTML = `
+                <td>${p.seq}</td>
+                <td>${p.name}</td>
+            `;
+            detailTableBody.appendChild(tr);
+        });
+
+        detailSection.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
